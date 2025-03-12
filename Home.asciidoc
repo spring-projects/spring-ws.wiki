@@ -1,0 +1,17 @@
+Spring Web Services focuses on creating document-driven Web services.
+Spring Web Services aims to facilitate contract-first SOAP service development, allowing for the creation of flexible web services using one of the many ways to manipulate XML payloads.
+
+See https://spring.io/projects/spring-ws[spring.io/projects/spring-ws] for details.
+
+
+
+== Supported Versions
+Spring Web Services 4.0 is the actively maintained versions.
+See the link:Supported-Versions["Supported Versions"] page for further details and EOL dates.
+
+
+
+== Release Notes
+See the following release notes for upgrade instructions and _new and noteworthy_ features:
+
+- link:Spring-Web-Services-4.1-Release-Notes[v4.1 (preview)]

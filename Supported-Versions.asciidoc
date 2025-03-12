@@ -1,0 +1,41 @@
+== Spring Web Services Support Policy
+Spring Web Services follows the https://tanzu.vmware.com/support/oss[VMware Tanzu OSS support policy] for critical bugs and security issues.
+
+* Major versions will be supported for at least 3 years from the release date (but you must run a supported minor version).
+* Minor versions will be supported for at least 12 months.
+
+https://spring.io/support[Commercial support], which offers an extended support period, is also available.
+
+
+
+== Releases
+
+
+
+=== Release Schedule
+Spring Web Services aims at releasing a new major or minor version every year (in May or November).
+We aim to release on the Tuesday after the 3rd Monday of the month.
+This is usually, but not always, the 3rd Tuesday of the month.
+
+Patch releases are published as necessary.
+
+As much as possible, we recommend that all users migrate to the latest supported release.
+
+
+
+=== Released Versions
+
+The list of all released and currently supported versions can be found https://spring.io/projects/spring-ws#support[here].
+
+
+
+== Release Compatibility
+As much possible, Spring Web Services patch releases should be back-compatible with previous releases.
+
+Minor and major releases might contain back-incompatible API changes.
+When feasible, a back-compatible API will be left in place and marked as deprecated to inform API clients that the API is no longer recommended for use.
+
+
+
+== Commercial Support
+Commercial support for Spring Web Services is available. Please see https://spring.io/support for details.
