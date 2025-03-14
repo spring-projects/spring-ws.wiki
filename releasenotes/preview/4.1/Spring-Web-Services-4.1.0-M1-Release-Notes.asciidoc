@@ -56,6 +56,11 @@ None.
 == New and Noteworthy
 
 
+=== Apache Axiom Support
+
+With the release of a https://ws.apache.org/axiom/release-notes/2.0.0.html[version compatible with Jakarta], the support of Apache Axiom has been restored.
+
+
 
 === WSS4J Improvements
 
