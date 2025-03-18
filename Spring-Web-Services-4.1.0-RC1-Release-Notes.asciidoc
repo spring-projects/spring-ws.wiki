@@ -1,0 +1,38 @@
+= Spring Web Services 4.1.0-RC1 Release Notes
+
+
+
+== Upgrading from Spring Web Services 4.1
+
+
+
+=== Minimum Requirements Changes
+None.
+
+
+
+== New and Noteworthy
+
+
+
+=== Dependency Upgrades
+Spring Web Services 4.1.0-M2 moves to new versions of several Spring projects:
+
+*
+
+Third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+* 
+
+
+
+=== Miscellaneous
+Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
+
+* 
+
+
+
+== Deprecations in Spring Web Services 4.1.0-M1
+
+
