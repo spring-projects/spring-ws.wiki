@@ -70,17 +70,10 @@ Spring Web Services 4.1.0-RC1 moves to new versions of several Spring projects:
 
 Third-party dependencies have also been updated, some of the more noteworthy of which are the following:
 
-* 
-
-
-
-=== Miscellaneous
-Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
-
-* 
+* Angus Mail 2.0.3
 
 
 
 == Deprecations in Spring Web Services 4.1.0-M1
-
+None.
 
