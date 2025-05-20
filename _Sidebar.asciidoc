@@ -6,6 +6,8 @@ link:Supported-Versions[**Supported Versions**]
 
 ## Release Notes
 
+link:Spring-Web-Services-5.0-Release-Notes[**v5.0** (preview)]
+
 link:Spring-Web-Services-4.1-Release-Notes[**v4.1**]
 
 

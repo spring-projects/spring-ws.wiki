@@ -1,0 +1,4 @@
+Full release notes will be available when 5.0 has been released.
+For now you can check out the release notes for the individual milestones:
+
+- https://github.com/spring-projects/spring-ws/wiki/Spring-Web-Services-5.0.0-M1-Release-Notes[v5.0.0-M1]
