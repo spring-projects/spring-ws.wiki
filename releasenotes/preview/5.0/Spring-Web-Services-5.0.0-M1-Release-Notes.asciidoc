@@ -18,6 +18,10 @@ For consistency, the `e org.springframework.ws.test.support.matcher.xmlunit2` pa
 
 === Minimum Requirements Changes
 
+Spring Web Services 5.0 now requires Apache WSS4J 4.0.
+
+
+
 == New and Noteworthy
 
 === Nullability Support
