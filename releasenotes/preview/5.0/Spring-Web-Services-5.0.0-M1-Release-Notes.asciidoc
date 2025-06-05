@@ -12,7 +12,7 @@ Please ensure that you aren’t calling deprecated methods before upgrading.
 === XMLUnit Harmonization
 
 Support for XMLUnit 1 has been dropped.
-For consistency, the `e org.springframework.ws.test.support.matcher.xmlunit2` package has been renamed to `e org.springframework.ws.test.support.matcher.xmlunit`.
+For consistency, the `org.springframework.ws.test.support.matcher.xmlunit2` package has been renamed to `org.springframework.ws.test.support.matcher.xmlunit`.
 
 
 
