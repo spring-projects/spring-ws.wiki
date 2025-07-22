@@ -29,12 +29,14 @@ This new generation raises its minimum requirements with the following libraries
 
 == New and Noteworthy
 
+
+
 === Nullability Support
 
 Support for JSpecify has been added.
 Whenever an API accepts a potentially `null` value or may return a `null` value an explicit `org.jspecify.annotations.Nullable` has been added.
 
-This follows the lead of Spring Framework 7, see https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html[the reference documentation] for more details.
+This follows the lead of Spring Framework 7, see https://docs.spring.io/spring-framework/reference/7.0/core/null-safety.html[the reference documentation] for more details.
 
 
 
@@ -42,19 +44,11 @@ This follows the lead of Spring Framework 7, see https://docs.spring.io/spring-f
 
 Spring Web Services 5.0.0-M1 moves to new versions of several Spring projects:
 
-* https://github.com/spring-projects/spring-framework/releases/tag/v7.0.0-M6[Spring Framework 7.0.0-M6]
+* https://github.com/spring-projects/spring-framework/releases/tag/v7.0.0-M7[Spring Framework 7.0.0-M7]
 * https://github.com/spring-projects/spring-security/releases/tag/7.0.0-M1[Spring Security 7.0.0-M1]
 
-Third-party dependencies have also been updated, some of the more noteworthy of which are the following:
 
-*
-
-=== Miscellaneous
-
-Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
-
-*
 
 == Deprecations in Spring Web Services 5.0.0-M1
 
-*
+None.
