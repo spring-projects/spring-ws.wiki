@@ -1,0 +1,32 @@
+= Spring Web Services 5.0.0-M1 Release Notes
+
+For changes in earlier milestones, please refer to:
+
+- link:Spring-Web-Services-5.0.0-M1-Release-Notes[v4.0.0-M1]
+
+
+== Upgrading from Spring Web Services 4.1
+
+
+
+=== JUnit System Requirements
+Following the leads of Spring Framework, JUnit 6 or later is now required.
+
+
+
+== New and Noteworthy
+
+
+
+=== Dependency Upgrades
+
+Spring Web Services 5.0.0-RC1 moves to new versions of several Spring projects:
+
+* https://github.com/spring-projects/spring-framework/releases/tag/v7.0.0-RC1[Spring Framework 7.0.0-RC1]
+* https://github.com/spring-projects/spring-security/releases/tag/7.0.0-RC1[Spring Security 7.0.0-RC1]
+
+
+
+== Deprecations in Spring Web Services 5.0.0-RC1
+
+None.
