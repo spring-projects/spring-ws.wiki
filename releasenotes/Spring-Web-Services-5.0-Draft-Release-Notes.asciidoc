@@ -19,9 +19,11 @@ Spring Web Services 5.0 does not change the JDK baseline, expecting a JDK 17-27 
 
 This new generation raises its minimum requirements with the following libraries:
 
-* Jakarta EE 11
 * Apache WSS4J 4.0
 * JUnit 6.0
+* Jakarta EE 11
+* Spring Framework 7.0
+* Spring Security 7.0
 
 
 
