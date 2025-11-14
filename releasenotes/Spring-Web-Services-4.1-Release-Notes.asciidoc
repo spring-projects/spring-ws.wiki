@@ -1,3 +1,5 @@
+= Spring Web Services 4.1 Release Notes
+
 == Upgrading from Spring Web Services 4.0
 
 
@@ -134,7 +136,7 @@ SimpleHttpComponents5MessageSender messageSender = new SimpleHttpComponents5Mess
 
 
 === Dependency Upgrades
-Spring Web Services 4.1.0 moves to new versions of several Spring projects:
+Spring Web Services 4.1 moves to new versions of several Spring projects:
 
 * https://github.com/spring-projects/spring-framework/releases/tag/v6.2.7[Spring Framework 6.2.7]
 * https://github.com/spring-projects/spring-security/releases/tag/6.5.0[Spring Security 6.5.0]
