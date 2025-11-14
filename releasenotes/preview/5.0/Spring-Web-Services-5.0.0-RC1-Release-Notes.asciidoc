@@ -1,4 +1,4 @@
-= Spring Web Services 5.0.0-M1 Release Notes
+= Spring Web Services 5.0.0-RC1 Release Notes
 
 For changes in earlier milestones, please refer to:
 
