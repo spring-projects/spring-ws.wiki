@@ -14,7 +14,7 @@ See the link:Supported-Versions["Supported Versions"] page for further details a
 == Release Notes
 See the following release notes for upgrade instructions and _new and noteworthy_ features:
 
-- link:Spring-Web-Services-5.0-Release-Notes[v5.0] (preview)
+- link:Spring-Web-Services-5.1-Release-Notes[v5.1] (preview)
 
 - link:Spring-Web-Services-5.0-Release-Notes[v5.0]
 
