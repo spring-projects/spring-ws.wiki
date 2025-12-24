@@ -1,0 +1,27 @@
+= Spring Web Services 5.1.0-M1 Release Notes
+
+== Upgrading from Spring Web Services 5.0
+
+
+
+=== Deprecations from Spring Web Services 5.0
+
+Classes, methods, and properties that were deprecated and marked for removal in 5.1 have been removed in this release.
+Please ensure that you aren’t calling deprecated methods before upgrading.
+
+
+== New and Noteworthy
+
+
+
+=== Dependency Upgrades
+
+Spring Web Services 5.1.0-M1 moves to new versions of several Spring projects:
+
+* ...
+
+
+
+== Deprecations in Spring Web Services 5.1.0-M1
+
+None.
