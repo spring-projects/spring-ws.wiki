@@ -10,6 +10,25 @@ Classes, methods, and properties that were deprecated and marked for removal in 
 Please ensure that you aren’t calling deprecated methods before upgrading.
 
 
+
+=== Ordering of Strategies with `@Order`
+
+Strategies resolved from the application context are now sorted with `AnnotationAwareOrderComparator` rather than `OrderComparator`.
+Previously only the `Ordered` interface was taken into account and an `@Order` annotation was ignored; both are now honored.
+
+This applies to:
+
+* The endpoint adapters, endpoint mappings, and endpoint exception resolvers detected by `MessageDispatcher`.
+* The `SmartEndpointInterceptor` beans detected by `AbstractEndpointMapping` and `AbstractAddressingEndpointMapping`.
+
+Review your configuration for strategies that carry an `@Order` annotation.
+Such a strategy was previously treated as unordered and placed last, and now moves to the position it asks for.
+Ordering that you had arranged by declaring beans in a particular order may therefore change.
+
+Note that an `@Order` annotation on the `@Bean` method declaring a strategy is still not taken into account, as resolving it requires an order source provided by the bean factory.
+
+
+
 == New and Noteworthy
 
 
