@@ -33,6 +33,24 @@ Note that an `@Order` annotation on the `@Bean` method declaring a strategy is s
 
 
 
+=== Observability
+
+Spring Web Services is now instrumented with the https://docs.micrometer.io/micrometer/reference/observation.html[Micrometer Observation API], so that a single instrumentation produces both metrics and tracing spans for the web service exchanges that an application takes part in.
+
+Observations are disabled by default and are recorded once an `ObservationRegistry` is configured:
+
+* On the client side, set it on the `WebServiceTemplate` that performs the exchanges.
+Each exchange is recorded under the `soap.client.requests` name.
+* On the server side, set it on the component that handles the incoming connections, such as `WebServiceMessageReceiverHandlerAdapter` for the HTTP transport, `WebServiceMessageListener` for JMS, or `MailMessageReceiver` for email.
+Each request is recorded under the `soap.server.requests` name.
+
+Tracing information is propagated as request headers over the transports that support them, which makes a client exchange and the server-side handling of the corresponding request part of the same trace.
+It is not read on the server side for the HTTP transport, as the Servlet layer is instrumented already.
+On that transport, the `soap.server.requests` observation is recorded as a child of the `http.server.requests` observation.
+
+See https://docs.spring.io/spring-ws/docs/5.1.x/reference/html/#observability[the reference documentation] for more details.
+
+
 === Dependency Upgrades
 
 Spring Web Services 5.1.0-M1 moves to new versions of several Spring projects:
@@ -43,4 +61,4 @@ Spring Web Services 5.1.0-M1 moves to new versions of several Spring projects:
 
 == Deprecations in Spring Web Services 5.1.0-M1
 
-None.
+* `PayloadRootUtils` has moved from `org.springframework.ws.server.endpoint.support` to `org.springframework.ws.support`, the class in the original package is deprecated as a result.
