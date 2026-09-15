@@ -55,7 +55,9 @@ See https://docs.spring.io/spring-ws/docs/5.1.x/reference/html/#observability[th
 
 Spring Web Services 5.1.0-M1 moves to new versions of several Spring projects:
 
-* ...
+* https://github.com/micrometer-metrics/micrometer/releases/tag/v1.18.0-M2[Micrometer 1.18.0-M2]
+* https://github.com/spring-projects/spring-framework/releases/tag/v7.1.0-M2[Spring Framework 7.1.0-M2]
+* https://github.com/spring-projects/spring-security/releases/tag/7.1.0-M2[Spring Security 7.1.0-M2]
 
 
 
