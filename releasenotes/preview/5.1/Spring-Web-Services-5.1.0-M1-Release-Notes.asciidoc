@@ -51,6 +51,14 @@ On that transport, the `soap.server.requests` observation is recorded as a child
 See https://docs.spring.io/spring-ws/docs/5.1.x/reference/html/#observability[the reference documentation] for more details.
 
 
+
+=== InvalidXmlException customization for JMS
+
+The JMS transport can now customize what happens when processing throws an InvalidXmlException.
+Custom `WebServiceMessageListener` can override `handleInvalidXmlException` and decide to rethrow or handle the exception differently.
+
+
+
 === Dependency Upgrades
 
 Spring Web Services 5.1.0-M1 moves to new versions of several Spring projects:
