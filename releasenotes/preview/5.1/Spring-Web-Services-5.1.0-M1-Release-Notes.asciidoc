@@ -59,6 +59,19 @@ Custom `WebServiceMessageListener` can override `handleInvalidXmlException` and 
 
 
 
+=== Unmarshalling support for SOAP header parameters
+
+The `@SoapHeader` annotation can now be used on endpoint method parameters of any type supported by a configured `Unmarshaller` (or a `List` of such a type), not just `SoapHeaderElement`.
+When an `unmarshaller` is configured on `<sws:annotation-driven/>`, the matching SOAP header's content is unmarshalled directly into the parameter, saving you from manually pulling the `Source` out of a `SoapHeaderElement`:
+
+[source,java]
+----
+public void handle(@RequestPayload OrderRequest orderRequest,
+        @SoapHeader("{http://samples}security") Credentials credentials) { ... }
+----
+
+
+
 === Dependency Upgrades
 
 Spring Web Services 5.1.0-M1 moves to new versions of several Spring projects:
