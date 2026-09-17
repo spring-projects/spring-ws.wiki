@@ -72,6 +72,16 @@ public void handle(@RequestPayload OrderRequest orderRequest,
 
 
 
+=== Securing WS-Security fault responses
+
+`AbstractWsSecurityInterceptor` can now secure and validate fault responses, not just regular ones.
+Set `secureFault` on the server side to have fault responses go through the same securement actions as regular responses, and `validateFault` on the client side to validate a secured fault response the same way a regular response is validated.
+Both default to `false`, so existing configurations behave as before.
+
+This is useful for clients, such as those built with WCF, that require every response, including faults, to carry a WS-Security header such as a `Timestamp`.
+
+
+
 === Dependency Upgrades
 
 Spring Web Services 5.1.0-M1 moves to new versions of several Spring projects:
