@@ -41,7 +41,22 @@ Spring Web Services 5.1.0-RC1 moves to new versions of several Spring projects:
 
 * https://github.com/micrometer-metrics/micrometer/releases/tag/v1.18.0-RC1[Micrometer 1.18.0-RC1]
 * https://github.com/spring-projects/spring-framework/releases/tag/v7.1.0-RC1[Spring Framework 7.1.0-RC1]
-* https://github.com/spring-projects/spring-security/releases/tag/7.1.0-RC1[Spring Security 7.1.0-RC1]
+* https://github.com/spring-projects/spring-security/releases/tag/7.2.0-RC1[Spring Security 7.2.0-RC1]
+
+Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+* https://github.com/mockito/mockito/releases/tag/v5.24.0[Mockito 5.24.0]
+* Woodstox 7.3.0
+* https://github.com/xmlunit/xmlunit/releases/tag/v2.14.0[XMLUnit 2.14.0]
+
+
+
+=== Miscellaneous
+
+Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
+
+* Documentation for SAML support has been completed.
+* The reference documentation has now a section on enabling MTOM with JAXB.
 
 
 
