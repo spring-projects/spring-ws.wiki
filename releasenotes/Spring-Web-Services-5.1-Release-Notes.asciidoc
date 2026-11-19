@@ -1,5 +1,134 @@
-Full release notes will be available when 5.1 has been released.
-For now you can check out the release notes for the individual milestones:
+= Spring Web Services 5.1 Release Notes
 
-- https://github.com/spring-projects/spring-ws/wiki/Spring-Web-Services-5.1.0-RC1-Release-Notes[v5.1.0-RC1] (preview)
-- https://github.com/spring-projects/spring-ws/wiki/Spring-Web-Services-5.1.0-M1-Release-Notes[v5.1.0-M1]
+
+
+== Upgrading from Spring Web Services 5.0
+
+
+
+=== Deprecations from Spring Web Services 5.0
+
+Classes, methods, and properties that were deprecated in Spring Web Services 5.0 and marked for removal in 5.1 have been removed in this release.
+Please ensure that you aren’t calling deprecated methods before upgrading.
+
+
+
+=== Ordering of Strategies with `@Order`
+
+Strategies resolved from the application context are now sorted with `AnnotationAwareOrderComparator` rather than `OrderComparator`.
+Previously only the `Ordered` interface was taken into account and an `@Order` annotation was ignored; both are now honored.
+
+This applies to:
+
+* The endpoint adapters, endpoint mappings, and endpoint exception resolvers detected by `MessageDispatcher`.
+* The `SmartEndpointInterceptor` beans detected by `AbstractEndpointMapping` and `AbstractAddressingEndpointMapping`.
+
+Review your configuration for strategies that carry an `@Order` annotation.
+Such a strategy was previously treated as unordered and placed last, and now moves to the position it asks for.
+Ordering that you had arranged by declaring beans in a particular order may therefore change.
+
+Note that an `@Order` annotation on the `@Bean` method declaring a strategy is still not taken into account, as resolving it requires an order source provided by the bean factory.
+
+
+
+== New and Noteworthy
+
+
+
+=== Observability
+
+Spring Web Services is now instrumented with the https://docs.micrometer.io/micrometer/reference/observation.html[Micrometer Observation API], so that a single instrumentation produces both metrics and tracing spans for the web service exchanges that an application takes part in.
+
+Observations are disabled by default and are recorded once an `ObservationRegistry` is configured:
+
+* On the client side, set it on the `WebServiceTemplate` that performs the exchanges.
+Each exchange is recorded under the `soap.client.requests` name.
+* On the server side, set it on the component that handles the incoming connections, such as `WebServiceMessageReceiverHandlerAdapter` for the HTTP transport, `WebServiceMessageListener` for JMS, or `MailMessageReceiver` for email.
+Each request is recorded under the `soap.server.requests` name.
+
+Tracing information is propagated as request headers over the transports that support them, which makes a client exchange and the server-side handling of the corresponding request part of the same trace.
+It is not read on the server side for the HTTP transport, as the Servlet layer is instrumented already.
+On that transport, the `soap.server.requests` observation is recorded as a child of the `http.server.requests` observation.
+
+See https://docs.spring.io/spring-ws/docs/5.1.x/reference/html/#observability[the reference documentation] for more details.
+
+
+
+=== Unmarshalling support for SOAP header parameters
+
+The `@SoapHeader` annotation can now be used on endpoint method parameters of any type supported by a configured `Unmarshaller` (or a `List` of such a type), not just `SoapHeaderElement`.
+When an `unmarshaller` is configured on `<sws:annotation-driven/>`, the matching SOAP header's content is unmarshalled directly into the parameter, saving you from manually pulling the `Source` out of a `SoapHeaderElement`:
+
+[source,java]
+----
+public void handle(@RequestPayload OrderRequest orderRequest,
+        @SoapHeader("{http://samples}security") Credentials credentials) { ... }
+----
+
+
+
+=== Securing WS-Security fault responses
+
+`AbstractWsSecurityInterceptor` can now secure and validate fault responses, not just regular ones.
+Set `secureFault` on the server side to have fault responses go through the same securement actions as regular responses, and `validateFault` on the client side to validate a secured fault response the same way a regular response is validated.
+Both default to `false`, so existing configurations behave as before.
+
+This is useful for clients, such as those built with WCF, that require every response, including faults, to carry a WS-Security header such as a `Timestamp`.
+
+
+
+=== Attaching a Policy Document to the Generated WSDL
+
+`DefaultWsdl11Definition` can now attach a policy document, such as a WS-Policy or WS-SecurityPolicy fragment, to every binding it generates.
+Set the `policy` property to a `Resource` containing the policy XML, and it is added as-is to each `wsdl:binding` element in the generated WSDL:
+
+[source,xml]
+----
+<bean id="orders" class="org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition">
+    <property name="schema" ref="ordersSchema"/>
+    <property name="portTypeName" value="Orders"/>
+    <property name="locationUri" value="http://localhost:8080/orders"/>
+    <property name="policy" value="policies/orders-policy.xml"/>
+</bean>
+----
+
+This only exposes the policy in the WSDL contract, for example for interoperability with clients that expect security requirements to be declared alongside the binding; it does not enforce the policy against incoming or outgoing messages.
+
+`PolicyProvider`, a new `BindingsProvider` in `org.springframework.ws.wsdl.wsdl11.provider`, is also available for use with `ProviderBasedWsdl4jDefinition` directly.
+
+
+
+=== InvalidXmlException customization for JMS
+
+The JMS transport can now customize what happens when processing throws an `InvalidXmlException`.
+Custom `WebServiceMessageListener` can override `handleInvalidXmlException` and decide to rethrow or handle the exception differently.
+
+
+
+=== Dependency Upgrades
+
+Spring Web Services 5.1 moves to new versions of several Spring projects:
+
+* https://github.com/micrometer-metrics/micrometer/releases/tag/v1.18.0[Micrometer 1.18.0]
+* https://github.com/spring-projects/spring-framework/releases/tag/v7.1.0[Spring Framework 7.1.0]
+* https://github.com/spring-projects/spring-security/releases/tag/7.2.0[Spring Security 7.2.0]
+
+Numerous third-party dependencies have also been updated, some of the more noteworthy of which are the following:
+
+* HttpClient 5.6.5
+* Woodstox 7.3.0
+
+
+
+=== Miscellaneous
+
+Apart from the changes listed above, there have also been lots of minor tweaks and improvements including:
+
+* Documentation for SAML support has been completed.
+* The reference documentation has now a section on enabling MTOM with JAXB.
+
+
+
+== Deprecations in Spring Web Services 5.1
+
+* `PayloadRootUtils` has moved from `org.springframework.ws.server.endpoint.support` to `org.springframework.ws.support`, the class in the original package is deprecated as a result.
